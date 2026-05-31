@@ -8,27 +8,33 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 1,
+    title: "MELISSA GUERRERO",
+    url: "https://www.meliguerrero.com",
+    video: "/videos/meliguerrero.mp4",
+  },
+  {
+    id: 2,
+    title: "Kevin Rosales",
+    url: "https://www.kevrosales.com",
+    video: "/videos/kevrosales.mp4",
+  },
+  {
+    id: 3,
     title: "SEBASTIAN BLANCO",
     url: "https://www.sebastianblanco.com",
     video: "/videos/sebastianblanco.mp4",
   },
   {
-    id: 2,
+    id: 4,
     title: "SEBAS COTO",
     url: "https://www.sebascoto.com",
     video: "/videos/sebascoto.mp4",
   },
   {
-    id: 3,
+    id: 5,
     title: "Maria Huerta",
     url: "https://www.mariahuerta.com",
     video: "/videos/mariahuerta.mp4",
-  },
-  {
-    id: 4,
-    title: "Kevin Rosales",
-    url: "https://www.kevrosales.com",
-    video: "/videos/kevrosales.mp4",
   },
 ];
 
