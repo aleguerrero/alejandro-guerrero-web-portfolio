@@ -1,74 +1,70 @@
 @import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px); /* Optional: add a slight slide-up */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-html,
+h1,
+h2 {
+  font-family: var(--font-special-gothic), sans-serif;
+}
+
+h1 {
+  font-size: xx-large;
+}
+
+h2 {
+  font-size: 14px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-sm: 0.75rem;
+    --text-sm--line-height: calc(1 / 0.75);
+    --text-2xl: 1.25rem;
+    --text-2xl--line-height: calc(1.75 / 1.25);
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: large;
+  }
+}
+
+a {
+  transition: color 0.3s ease-in-out;
+}
+
+a:hover {
+  color: red;
+  cursor: pointer;
+}
+
 body {
-  background: #000;
-  color: #fff;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  overflow-x: hidden;
+  animation: fadeIn 0.5s ease-out forwards;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: black;
+  color: white;
 }
 
-/* ── Link underline + red hover animation ── */
-.link-anim {
-  position: relative;
-  display: inline-block;
-  color: #fff;
-  text-decoration: none;
-  transition: color 0.25s ease;
-  padding-bottom: 2px;
+.page-container {
+  animation: fadeIn 0.5s ease-out forwards;
 }
 
-.link-anim::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: #ff1a1a;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s ease;
-}
-
-.link-anim:hover {
-  color: #ff1a1a;
-}
-
-.link-anim:hover::after {
-  transform: scaleX(1);
-}
-
-.link-anim.leaving::after {
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.35s ease;
-}
-
-/* ── Mobile: hide previews on desktop pointer devices ── */
-@media (hover: hover) {
-  .mobile-preview {
-    display: none !important;
-  }
-}
-
-/* ── Mobile layout adjustments ── */
-@media (max-width: 640px) {
-  main {
-    padding: 8rem 1.8rem 3rem !important;
-  }
-
-  header {
-    padding: 1.5rem 1.8rem !important;
-  }
-
-  #about-panel-inner {
-    padding: 8rem 1.8rem 3rem !important;
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
   }
 }
