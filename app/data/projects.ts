@@ -64,6 +64,12 @@ export const projects: Project[] = [
       "/videos/sebascoto/sebascoto-4.webm",
       "/videos/sebascoto/sebascoto-5.webm",
     ],
+    mobileVideos: [
+      "/videos/sebascoto/mobile/sebascoto-mobile-1.webm",
+      "/videos/sebascoto/mobile/sebascoto-mobile-2.webm",
+      "/videos/sebascoto/mobile/sebascoto-mobile-3.webm",
+      "/videos/sebascoto/mobile/sebascoto-mobile-4.webm",
+    ],
   },
   {
     id: 5,
@@ -75,6 +81,10 @@ export const projects: Project[] = [
       "/videos/mariahuerta/mariahuerta-2.webm",
       "/videos/mariahuerta/mariahuerta-3.webm",
       "/videos/mariahuerta/mariahuerta-4.webm",
+    ],
+    mobileVideos: [
+      "/videos/mariahuerta/mobile/mariahuerta-mobile-1.webm",
+      "/videos/mariahuerta/mobile/mariahuerta-mobile-2.webm",
     ],
   },
 ];
