@@ -44,7 +44,7 @@ export default function Project({ projectProp }: ProjectProps) {
           <span className="text-2xl">&#8594;</span>
         </Link>
       </div>
-      <div className="h-150 pt-10 pb-10 w-full flex overflow-x-scroll gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="h-150 w-full flex overflow-x-scroll gap-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {projectProp.videos &&
           projectProp.videos.map((v) => (
             <video

@@ -3,16 +3,10 @@ import { useState } from "react";
 import { about } from "./../data/projects";
 
 export default function About() {
-  const [showImage, setShowImage] = useState(false);
-  const [imageIndex, setImageIndex] = useState(0);
-  const images = ["./alebb.jpeg", "./ppf.jpg"];
-
-  function handleHover(status: boolean) {
-    setShowImage(status);
-    if (status) {
-      setImageIndex((currentIndex) => (currentIndex + 1) % images.length);
-    }
-  }
+  const [hoverImage, setHoverImage] = useState<string | null>(null);
+  const bioImage = "./ppf.jpg";
+  const contactImage = "./alebb.jpeg";
+  const images = [contactImage, bioImage];
 
   return (
     <div className="page-container fixed inset-0 w-full h-dvh pt-30 flex justify-center items-center max-md:items-start max-md:overflow-y-auto max-md:pt-30 -z-1">
@@ -21,8 +15,8 @@ export default function About() {
           <div>
             <h2
               className="font-bold cursor-crosshair"
-              onMouseEnter={() => handleHover(true)}
-              onMouseLeave={() => handleHover(false)}
+              onMouseEnter={() => setHoverImage(bioImage)}
+              onMouseLeave={() => setHoverImage(null)}
             >
               BIO
             </h2>
@@ -31,7 +25,11 @@ export default function About() {
           <div>
             <h2 className="font-bold pt-10">CONTACT</h2>
             <div className="text-sm">
-              <a href="mailto:alegue17@gmail.com">{about.email}</a>
+              <a
+                href="mailto:alegue17@gmail.com"
+                onMouseEnter={() => setHoverImage(contactImage)}
+                onMouseLeave={() => setHoverImage(null)}
+              >{about.email}</a>
             </div>
           </div>
           <div className="md:hidden flex flex-row flex-wrap gap-4 pt-10 pb-10">
@@ -41,7 +39,7 @@ export default function About() {
           </div>
         </div>
         <div className="w-1/2 max-md:hidden flex justify-center">
-          {showImage && <img className="w-[500px]" src={images[imageIndex]}></img>}
+          {hoverImage && <img className="w-[500px]" src={hoverImage} alt="Alejandro Guerrero" />}
         </div>
       </div>
     </div>

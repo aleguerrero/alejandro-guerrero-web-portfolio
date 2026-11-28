@@ -51,6 +51,11 @@ export const projects: Project[] = [
       "/videos/sebastianblanco/sebastianblanco-3.webm",
       "/videos/sebastianblanco/sebastianblanco-4.webm",
     ],
+    mobileVideos: [
+      "/videos/sebastianblanco/mobile/sebastianblanco-mobile-1.webm",
+      "/videos/sebastianblanco/mobile/sebastianblanco-mobile-2.webm",
+      "/videos/sebastianblanco/mobile/sebastianblanco-mobile-3.webm",
+    ],
   },
   {
     id: 4,
