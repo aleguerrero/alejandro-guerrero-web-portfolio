@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 const MAX_WAIT_MS = 10000;
 
 export default function Loader() {
-  const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(false);
   const [hidden, setHidden] = useState(false);
 
@@ -39,7 +38,6 @@ export default function Loader() {
       }
       const onReady = () => {
         loaded++;
-        setProgress(Math.round((loaded / videos.length) * 100));
         if (loaded >= videos.length) finish();
       };
       video.addEventListener("canplaythrough", onReady, { once: true });
@@ -55,7 +53,6 @@ export default function Loader() {
 
     // Si ya estaban todos listos (p. ej. desde caché), terminamos en el próximo frame.
     const raf = requestAnimationFrame(() => {
-      setProgress(Math.round((loaded / Math.max(videos.length, 1)) * 100));
       if (loaded >= videos.length) finish();
     });
 
@@ -71,22 +68,14 @@ export default function Loader() {
   }, []);
 
   if (hidden) return null;
-  const shown = done ? 100 : progress;
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black text-white transition-opacity duration-700 ${
+      className={`fixed top-0 left-0 z-50 h-dvh w-screen flex items-center justify-center bg-black text-white transition-opacity duration-700 ${
         done ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <h1>ALEJANDRO GUERRERO</h1>
-      <div className="h-px w-48 bg-white/20">
-        <div
-          className="h-full bg-white transition-[width] duration-300"
-          style={{ width: `${shown}%` }}
-        />
-      </div>
-      <span className="text-sm tabular-nums">{shown}%</span>
+      <h1 className="animate-blink text-[red]">ALEJANDRO GUERRERO</h1>
     </div>
   );
 }

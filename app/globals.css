@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+@theme {
+  --animate-blink: blink 1s steps(1, end) infinite;
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -51,7 +65,8 @@ a:hover {
 }
 
 body {
-  animation: fadeIn 0.5s ease-out forwards;
+  /* Sin "forwards": si el transform se queda aplicado en el body, rompe position: fixed */
+  animation: fadeIn 0.5s ease-out;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   background-color: black;
   color: white;
