@@ -17,13 +17,26 @@ export default function ProjectMobile({ projectProp }: ProjectMobileProps) {
     if (!container) return;
 
     const videos = () => Array.from(container.querySelectorAll("video"));
+    let active = false;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
+        active = entry.isIntersecting;
         setIsActive(entry.isIntersecting);
         videos().forEach((video) => {
           if (entry.isIntersecting) {
-            video.play().catch(() => {});
+            // Si play() falla (p. ej. el video aún no tiene datos), reintentamos
+            // cuando pueda reproducirse, en vez de dejarlo en negro.
+            video.play().catch(() => {
+              video.addEventListener(
+                "canplay",
+                () => {
+                  if (!active || !video.paused) return;
+                  video.play().catch(() => {});
+                },
+                { once: true },
+              );
+            });
           } else {
             video.pause();
           }

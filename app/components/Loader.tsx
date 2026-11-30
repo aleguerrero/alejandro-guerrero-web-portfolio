@@ -3,16 +3,22 @@
 import { useEffect, useState } from "react";
 
 // Tiempo máximo de espera: si la conexión es lenta, mostramos la página igual.
-const MAX_WAIT_MS = 10000;
+const MAX_WAIT_MS = 8000;
 
 export default function Loader() {
   const [done, setDone] = useState(false);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    // Solo esperamos los videos visibles (desktop o mobile, según la pantalla).
-    const videos = Array.from(document.querySelectorAll("video")).filter(
+    // Solo los videos visibles (desktop o mobile, según la pantalla).
+    const visible = Array.from(document.querySelectorAll("video")).filter(
       (v) => v.offsetParent !== null,
+    );
+    // Esperamos solo los de la primera pantalla: son los que el usuario ve al
+    // entrar. En iPhone, Safari no descarga videos que no se están
+    // reproduciendo, así que esperar a todos solo agotaría el tiempo máximo.
+    const videos = visible.filter(
+      (v) => v.getBoundingClientRect().top < window.innerHeight,
     );
 
     document.body.style.overflow = "hidden";
@@ -30,6 +36,9 @@ export default function Loader() {
       fadeTimer = setTimeout(() => setHidden(true), 700);
     };
 
+    // Solo escuchamos eventos: no llamamos a load() ni a play(). En iOS,
+    // load() reinicia el video y cancela el play() de Project/ProjectMobile,
+    // dejando los videos en negro.
     videos.forEach((video) => {
       // Ya tiene suficientes datos para reproducirse sin cortes.
       if (video.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
@@ -46,10 +55,15 @@ export default function Loader() {
         video.removeEventListener("canplaythrough", onReady);
         video.removeEventListener("error", onReady);
       });
-      // Pedimos al navegador que descargue el video, no solo los metadatos.
-      video.preload = "auto";
-      video.load();
     });
+
+    // El resto se descarga en segundo plano donde el navegador lo permita
+    // (en desktop sí; iOS ignora preload). Sin load(), para no reiniciarlos.
+    visible
+      .filter((v) => !videos.includes(v))
+      .forEach((v) => {
+        v.preload = "auto";
+      });
 
     // Si ya estaban todos listos (p. ej. desde caché), terminamos en el próximo frame.
     const raf = requestAnimationFrame(() => {
