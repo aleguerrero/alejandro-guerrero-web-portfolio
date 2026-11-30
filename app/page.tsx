@@ -1,3 +1,4 @@
+import Loader from "./components/Loader"
 import Project from "./components/Project"
 import ProjectMobile from "./components/ProjectMobile"
 import { projects } from "./data/projects"
@@ -5,6 +6,7 @@ import { projects } from "./data/projects"
 export default function Home() {
   return (
     <main className="w-full flex justify-center">
+      <Loader />
       <div className="w-8/9">
           {projects.map((p) => (
             <div key={p.id}>
