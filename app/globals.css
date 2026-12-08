@@ -59,8 +59,13 @@ a {
   transition: color 0.3s ease-in-out;
 }
 
+:root {
+  /* Rojo velvet medio para hovers (antes: red puro) */
+  --color-hover: #b8203e;
+}
+
 a:hover {
-  color: red;
+  color: var(--color-hover);
   cursor: pointer;
 }
 

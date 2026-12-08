@@ -89,7 +89,7 @@ export default function Loader() {
         done ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <h1 className="animate-blink text-[red]">ALEJANDRO GUERRERO</h1>
+      <h1 className="animate-blink text-(--color-hover)">ALEJANDRO GUERRERO</h1>
     </div>
   );
 }
