@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import Header from "./components/Header";
+import { Special_Gothic_Expanded_One } from "next/font/google";
+import "./globals.css";
+
+const specialGothic = Special_Gothic_Expanded_One({
+  weight: "400",          // solo existe en 400, y como no es variable hay que indicarlo
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-special-gothic",
+});
 
 export const metadata: Metadata = {
-  title: "Alejandro Guerrero",
+  title: "ALEJANDRO GUERRERO",
   description: "Portfolio de proyectos",
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/favicon.png" }],
   },
 };
 
@@ -18,10 +26,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es">
+    <html lang="es" className={specialGothic.variable}>
       <body>
+        <Header />
         {children}
-        <Analytics />
       </body>
     </html>
   );
