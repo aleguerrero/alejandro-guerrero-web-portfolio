@@ -60,8 +60,8 @@ a {
 }
 
 :root {
-  /* Rojo velvet medio para hovers (antes: red puro) */
-  --color-hover: #b8203e;
+  /* Rojo de hovers y loader */
+  --color-hover: #ff0000;
 }
 
 a:hover {
