@@ -59,8 +59,13 @@ a {
   transition: color 0.3s ease-in-out;
 }
 
+:root {
+  /* Rojo de hovers y loader */
+  --color-hover: #ff0000;
+}
+
 a:hover {
-  color: red;
+  color: var(--color-hover);
   cursor: pointer;
 }
 

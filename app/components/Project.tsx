@@ -51,7 +51,7 @@ export default function Project({ projectProp }: ProjectProps) {
 
   return (
     <div ref={containerRef} className="border-t-1 pt-8 pb-8">
-      <div className="flex justify-between">
+      <div className="flex justify-between items-center mb-4">
         <h2>{projectProp.title.toUpperCase()}</h2>
         <Link href={projectProp.url} target="_blank" rel="noopener noreferrer">
           <span className="text-2xl">&#8594;</span>
